@@ -1,0 +1,351 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+:root {
+    --primary: #2c3e50;
+    --secondary: #3498db;
+    --accent: #e74c3c;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --dark: #1a1a2e;
+    --light: #ecf0f1;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Стили авторизации */
+.auth-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    max-width: 500px;
+    margin: 50px auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-box h1 {
+    font-family: 'Russo One', sans-serif;
+    color: var(--secondary);
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--light);
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--secondary), #2980b9);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+/* Игровой экран */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.money-display {
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* Кликер */
+.clicker-area {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.car-display {
+    background: linear-gradient(45deg, var(--primary), var(--dark));
+    border-radius: 15px;
+    padding: 30px;
+    display: inline-block;
+    cursor: pointer;
+    transition: transform 0.1s;
+    margin: 20px 0;
+    border: 3px solid var(--secondary);
+}
+
+.car-display:active {
+    transform: scale(0.95);
+}
+
+.car-icon {
+    font-size: 5em;
+    color: var(--secondary);
+    margin-bottom: 10px;
+}
+
+/* Улучшения и магазин */
+.upgrades-section, .garage-section, .casino-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.upgrades-grid, .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.upgrade, .car-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.upgrade:hover, .car-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--secondary);
+    transform: translateY(-5px);
+}
+
+.car-item.owned {
+    border-color: var(--success);
+}
+
+.car-item.equipped {
+    border-color: var(--warning);
+    background: rgba(243, 156, 18, 0.1);
+}
+
+.cost {
+    display: block;
+    background: var(--accent);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Казино */
+.casino-game {
+    text-align: center;
+    padding: 20px;
+}
+
+.bet-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.bet-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--warning);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.bet-btn:hover {
+    background: var(--warning);
+}
+
+.btn-casino {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.btn-casino:hover {
+    transform: scale(1.05);
+}
+
+/* Навигация */
+.game-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: var(--light);
+    font-size: 1em;
+    padding: 10px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.3s;
+}
+
+.nav-btn.active {
+    opacity: 1;
+    color: var(--secondary);
+    transform: translateY(-5px);
+}
+
+.nav-btn i {
+    display: block;
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .auth-box {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .upgrades-grid, .cars-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-nav {
+        flex-wrap: wrap;
+    }
+    
+    .nav-btn {
+        flex: 1 0 45%;
+        margin: 5px;
+    }
+}
+
+/* Анимации */
+@keyframes clickAnimation {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+.click-effect {
+    position: absolute;
+    pointer-events: none;
+    color: var(--warning);
+    font-weight: bold;
+    animation: clickAnimation 1s forwards;
+}
+
+/* Уведомления */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--success);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    animation: slideIn 0.5s ease;
+    z-index: 1000;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}/* Улучшения для мобильных */
+@media (max-width: 480px) {
+    .car-display {
+        padding: 20px;
+    }
+    
+    .car-icon {
+        font-size: 3em;
+    }
+    
+    .game-nav {
+        flex-direction: column;
+    }
+    
+    .nav-btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+}

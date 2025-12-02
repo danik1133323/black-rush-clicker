@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Rush Кликер - Дима Иванов</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Russo+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Вход/регистрация -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-box">
+                <h1><i class="fas fa-gamepad"></i> Black Rush Кликер</h1>
+                <p class="subtitle">Для Димы Иванова и всех любителей гонок!</p>
+                
+                <div class="auth-form">
+                    <input type="text" id="username" placeholder="Введите имя игрока" maxlength="20">
+                    <button id="login-btn" class="btn-primary">
+                        <i class="fas fa-play"></i> Начать игру
+                    </button>
+                    <p class="auth-note">Прогресс сохраняется автоматически!</p>
+                </div>
+                
+                <div class="game-preview">
+                    <div class="preview-car">
+                        <i class="fas fa-car"></i>
+                        <h3>Mercedes-Benz V-Класс</h3>
+                    </div>
+                    <p>Тапай, улучшай, собирай коллекцию машин!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основной игровой экран -->
+        <div id="game-screen" class="screen">
+            <!-- Верхняя панель -->
+            <header class="game-header">
+                <div class="player-info">
+                    <span id="player-name">Дима Иванов</span>
+                    <div class="money-display">
+                        <i class="fas fa-coins"></i>
+                        <span id="money">0</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </button>
+            </header>
+
+            <!-- Основная игровая зона -->
+            <main class="game-main">
+                <!-- Центральная машина для кликов -->
+                <div class="clicker-area">
+                    <h2>Тапай по машине!</h2>
+                    <div id="main-car" class="car-display">
+                        <div class="car-icon">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+                        <div class="car-info">
+                            <h3 id="current-car-name">Mercedes-Benz V-Класс W447</h3>
+                            <p id="car-value">+1 за клик</p>
+                        </div>
+                    </div>
+                    <div class="click-effect" id="click-effect"></div>
+                </div>
+
+                <!-- Улучшения -->
+                <section class="upgrades-section">
+                    <h2><i class="fas fa-tools"></i> Улучшения</h2>
+                    <div class="upgrades-grid">
+                        <div class="upgrade" data-id="click-power">
+                            <i class="fas fa-hand-point-up"></i>
+                            <h4>Сила тапа</h4>
+                            <p>Увеличивает доход за клик</p>
+                            <span class="cost">50</span>
+                        </div>
+                        <div class="upgrade" data-id="auto-click">
+                            <i class="fas fa-robot"></i>
+                            <h4>Автокликер</h4>
+                            <p>Автоматически кликает каждые 5 сек</p>
+                            <span class="cost">200</span>
+                        </div>
+                        <div class="upgrade" data-id="click-multiplier">
+                            <i class="fas fa-bolt"></i>
+                            <h4>Множитель</h4>
+                            <p>Увеличивает весь доход x2</p>
+                            <span class="cost">500</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Магазин машин -->
+                <section class="garage-section">
+                    <h2><i class="fas fa-warehouse"></i> Гараж</h2>
+                    <div class="cars-grid" id="cars-grid">
+                        <!-- Машины будут добавляться через JS -->
+                    </div>
+                </section>
+
+                <!-- Азартные игры -->
+                <section class="casino-section">
+                    <h2><i class="fas fa-dice"></i> Black Rush Казино</h2>
+                    <div class="casino-game">
+                        <p>Сыграй в лотерею! Шанс выигрыша 40%</p>
+                        <div class="bet-options">
+                            <button class="bet-btn" data-bet="100">100 <i class="fas fa-coins"></i></button>
+                            <button class="bet-btn" data-bet="500">500 <i class="fas fa-coins"></i></button>
+                            <button class="bet-btn" data-bet="1000">1000 <i class="fas fa-coins"></i></button>
+                        </div>
+                        <button id="play-lottery" class="btn-casino">
+                            <i class="fas fa-dice"></i> Крутить барабан
+                        </button>
+                        <div id="casino-result"></div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Нижняя навигация -->
+            <nav class="game-nav">
+                <button class="nav-btn active" data-screen="clicker">
+                    <i class="fas fa-car"></i> Тапать
+                </button>
+                <button class="nav-btn" data-screen="upgrades">
+                    <i class="fas fa-tools"></i> Улучшения
+                </button>
+                <button class="nav-btn" data-screen="garage">
+                    <i class="fas fa-warehouse"></i> Гараж
+                </button>
+                <button class="nav-btn" data-screen="casino">
+                    <i class="fas fa-dice"></i> Казино
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
